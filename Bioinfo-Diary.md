@@ -37,3 +37,4 @@ java.io.EOFException
 	at uk.ac.babraham.FastQC.Sequence.SequenceFactory.getSequenceFile(SequenceFactory.java:106)`
 
 This error is probably due to a corrupted file.
+# 10th May(trimming using trim galore/trimmomatic...documentation on de Novo assembly)
