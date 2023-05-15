@@ -37,4 +37,53 @@ java.io.EOFException
 	at uk.ac.babraham.FastQC.Sequence.SequenceFactory.getSequenceFile(SequenceFactory.java:106)`
 
 This error is probably due to a corrupted file.
-# 10th May(trimming using trim galore/trimmomatic...documentation on de Novo assembly)
+# 15th May(trimming using trim galore/trimmomatic)
+Trim galore is used to remove poor quality reads and adapter sequences at the trimming stage of analysis.
+
+## Error running trimgalore
+
+` >>> Now performing quality (cutoff '-q 25') and adapter trimming in a single pass for the adapter sequence: 'CTGTCTCTTATA' from file /data/GenomicData/Stomoxys/SIndica/SIndica-M_S1_L003_R2_001.fastq.gz <<< 
+10000000 sequences processed
+20000000 sequences processed
+30000000 sequences processed
+This is cutadapt 3.4 with Python 3.6.12
+Command line parameters: -j 7 -e 0.1 -q 25 -O 1 -a CTGTCTCTTATA /data/GenomicData/Stomoxys/SIndica/SIndica-M_S1_L003_R2_001.fastq.gz
+Processing reads on 7 cores in single-end mode ...
+ERROR: Traceback (most recent call last):
+  File "/opt/apps/cutadapt/3.4/lib64/python3.6/site-packages/cutadapt/pipeline.py", line 559, in run
+    for chunk_index, chunk in enumerate(dnaio.read_chunks(f, self.buffer_size)):
+  File "/opt/apps/cutadapt/3.4/lib64/python3.6/site-packages/dnaio/chunks.py", line 81, in read_chunks
+    bufend = f.readinto(memoryview(buf)[start:]) + start  # type: ignore
+  File "/opt/rh/rh-python36/root/usr/lib64/python3.6/gzip.py", line 276, in read
+    return self._buffer.read(size)
+  File "/opt/rh/rh-python36/root/usr/lib64/python3.6/_compression.py", line 68, in readinto
+    data = self.read(len(byte_view))
+  File "/opt/rh/rh-python36/root/usr/lib64/python3.6/gzip.py", line 482, in read
+    raise EOFError("Compressed file ended before the "
+EOFError: Compressed file ended before the end-of-stream marker was reached`
+
+**CHATGPT RESPONSE**
+
+The error message suggests that there was a problem reading a compressed file with Cutadapt. Specifically, the error message states that the compressed file ended before the end-of-stream marker was reached. This could indicate that the file is corrupted or incomplete.
+
+To address this issue, you may try the following steps:
+
+* Verify that the input file is complete and not corrupted. You can try opening the file with a text editor or using a utility like gunzip to decompress it and see if there are any errors.
+* Check the path to the input file. Make sure that the file is in the correct location and that you have read permissions to it.
+* Try using a different version of Cutadapt or a different compression algorithm to decompress the input file. You may also want to try running the command on a different machine to rule out hardware issues.
+* Contact the Cutadapt developers or seek help from online forums if the issue persists.
+## Error runnning Trimmommatic
+`java -jar trimmomatic-0.39.jar PE -threads 4 input_R1.fastq.gz input_R2.fastq.gz output_R1.fastq.gz output_unpaired_R1.fastq.gz output_R2.fastq.gz output_unpaired_R2.fastq.gz ILLUMINACLIP:NexteraPE-PE.fa:2:30:10:2:true`
+`Error: Unable to access jarfile trimmomatic-0.39.jar`
+**Solution**
+Specify the absolute paths for the trimmomatic-0.39.jar and to the adapters.
+
+_To Find path to trimmomatiic_
+
+`find / -name trimmomatic*.jar 2> /dev/null`
+
+`java -jar /opt/apps/trimmomatic/0.39/trimmomatic-0.39.jar PE -threads 4 input_R1.fastq.gz input_R2.fastq.gz output_R1.fastq.gz output_unpaired_R1.fastq.gz output_R2.fastq.gz output_unpaired_R2.fastq.gz ILLUMINACLIP:adapters/NexteraPE-PE.fa:2:30:10:2:true`
+
+
+
+
