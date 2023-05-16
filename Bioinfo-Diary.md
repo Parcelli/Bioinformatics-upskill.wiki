@@ -37,7 +37,8 @@ java.io.EOFException
 	at uk.ac.babraham.FastQC.Sequence.SequenceFactory.getSequenceFile(SequenceFactory.java:106)`
 
 This error is probably due to a corrupted file.
-# 15th May(trimming using trim galore/trimmomatic)
+# 15th May 2023
+**trimming using trim galore/trimmomatic**
 Trim galore is used to remove poor quality reads and adapter sequences at the trimming stage of analysis.
 
 ## Error running trimgalore
@@ -83,6 +84,23 @@ _To Find path to trimmomatiic_
 `find / -name trimmomatic*.jar 2> /dev/null`
 
 `java -jar /opt/apps/trimmomatic/0.39/trimmomatic-0.39.jar PE -threads 4 input_R1.fastq.gz input_R2.fastq.gz output_R1.fastq.gz output_unpaired_R1.fastq.gz output_R2.fastq.gz output_unpaired_R2.fastq.gz ILLUMINACLIP:adapters/NexteraPE-PE.fa:2:30:10:2:true`
+# 16th May 2023
+ref : chatgpt
+Velvet and VelvetOptimiser are related tools used for genome assembly, but they serve different purposes:
+
+Velvet:
+
+Velvet is a standalone genome assembly tool.
+It takes sequencing reads as input and constructs a de novo assembly of the genome.
+Velvet operates by building a de Bruijn graph from the input reads and then uses heuristics to traverse the graph and generate contigs representing potential segments of the genome.
+Velvet allows users to specify various parameters, such as k-mer size, coverage cutoff, and expected coverage, to influence the assembly process.
+VelvetOptimiser:
+
+VelvetOptimiser is a separate script that automates the parameter selection for Velvet.
+It assists in finding the optimal values for Velvet's parameters, including k-mer size, coverage cutoff, and expected coverage, by running Velvet with different parameter combinations and evaluating the resulting assemblies.
+VelvetOptimiser performs multiple iterations, adjusting the parameters within predefined ranges, and assesses the assemblies using metrics like N50, total assembly size, and alignment to reference data.
+The goal of VelvetOptimiser is to guide users in choosing the best parameter values that yield high-quality assemblies for their specific dataset and genome characteristics.
+In essence, Velvet is the core assembly tool responsible for generating assemblies, while VelvetOptimiser is a companion script that helps determine the optimal parameter values for Velvet. VelvetOptimiser streamlines the process of parameter selection by automating the testing and evaluation of different parameter combinations. By using VelvetOptimiser, users can save time and potentially achieve improved assembly results compared to manual parameter tuning with Velvet alone.
 
 
 
