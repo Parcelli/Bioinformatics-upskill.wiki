@@ -101,6 +101,13 @@ It assists in finding the optimal values for Velvet's parameters, including k-me
 VelvetOptimiser performs multiple iterations, adjusting the parameters within predefined ranges, and assesses the assemblies using metrics like N50, total assembly size, and alignment to reference data.
 The goal of VelvetOptimiser is to guide users in choosing the best parameter values that yield high-quality assemblies for their specific dataset and genome characteristics.
 In essence, Velvet is the core assembly tool responsible for generating assemblies, while VelvetOptimiser is a companion script that helps determine the optimal parameter values for Velvet. VelvetOptimiser streamlines the process of parameter selection by automating the testing and evaluation of different parameter combinations. By using VelvetOptimiser, users can save time and potentially achieve improved assembly results compared to manual parameter tuning with Velvet alone.
+# 17th May 2023
+**Downloading Kmergenie**
+
+`wget http://kmergenie.bx.psu.edu/kmergenie-1.7051.tar.gz
+tar -xzf kmergenie-1.7051.tar.gz 
+cd kmergenie-1.7051/
+make`
 
 
 
